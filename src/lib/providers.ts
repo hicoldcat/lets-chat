@@ -106,7 +106,7 @@ export const PROVIDERS: ProviderConfig[] = [
     supportsThinkingFlag: "reasoning_effort",
     // OpenRouter recommends these extra attribution headers.
     extraHeaders: {
-      "HTTP-Referer": "https://lets-chat.local",
+      "HTTP-Referer": "https://github.com/hicoldcat/lets-chat",
       "X-Title": "Let's Chat",
     },
   },
