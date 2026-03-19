@@ -1,26 +1,187 @@
 @import "tailwindcss";
+@import "streamdown/styles.css";
+@import "katex/dist/katex.min.css";
+
+@source "../../node_modules/streamdown/dist/*.js";
+@source "../../node_modules/@streamdown/code/dist/*.js";
+@source "../../node_modules/@streamdown/math/dist/*.js";
+@source "../../node_modules/@streamdown/mermaid/dist/*.js";
+@source "../../node_modules/@streamdown/cjk/dist/*.js";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eff6ff;
+  --foreground: #0b1324;
+  --muted: #64748b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background:
+    radial-gradient(circle at 5% 10%, rgba(34, 211, 238, 0.25), transparent 32%),
+    radial-gradient(circle at 95% 12%, rgba(59, 130, 246, 0.24), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.18), transparent 40%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+button:enabled,
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+.markdown-content {
+  line-height: 1.7;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.markdown-content .sd-markdown {
+  color: inherit;
+  min-width: 0;
+}
+
+.markdown-content p {
+  margin: 0.4rem 0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0.5rem 0;
+  padding-left: 1.1rem;
+}
+
+.markdown-content li {
+  margin: 0.2rem 0;
+}
+
+.markdown-content a {
+  color: #0284c7;
+  text-decoration: underline;
+  text-decoration-color: rgba(2, 132, 199, 0.3);
+}
+
+.markdown-content pre {
+  margin: 0.65rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  border-radius: 0.8rem;
+  position: relative;
+}
+
+.markdown-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-radius: 0.7rem;
+  position: relative;
+}
+
+.markdown-content th,
+.markdown-content td {
+  white-space: nowrap;
+}
+
+.markdown-content pre::before,
+.markdown-content pre::after,
+.markdown-content table::before,
+.markdown-content table::after {
+  content: "";
+  position: sticky;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.markdown-content pre::before,
+.markdown-content table::before {
+  left: 0;
+  float: left;
+  background: linear-gradient(to right, rgba(15, 23, 42, 0.24), transparent);
+}
+
+.markdown-content pre::after,
+.markdown-content table::after {
+  right: 0;
+  float: right;
+  background: linear-gradient(to left, rgba(15, 23, 42, 0.24), transparent);
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(71, 85, 105, 0.45) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(56, 189, 248, 0.65), rgba(99, 102, 241, 0.65));
+  border-radius: 999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, rgba(14, 165, 233, 0.8), rgba(79, 70, 229, 0.8));
+}
+
+.think-block {
+  border: 1px dashed rgba(100, 116, 139, 0.5);
+  border-radius: 0.75rem;
+  background: rgba(241, 245, 249, 0.6);
+  padding: 0.5rem 0.7rem;
+}
+
+.think-block summary {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  user-select: none;
+}
+
+.think-block .markdown-content {
+  color: #64748b;
+}
+
+@keyframes streaming-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(59, 130, 246, 0),
+      3px 3px 0 0 rgba(15, 23, 42, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(56, 189, 248, 0.22),
+      3px 3px 0 0 rgba(15, 23, 42, 0.28);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.streaming-pulse {
+  animation: streaming-pulse 1.8s ease-in-out infinite;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid #93c5fd;
+  margin: 0.6rem 0;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  color: #334155;
 }
