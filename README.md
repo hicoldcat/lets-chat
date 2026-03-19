@@ -7,7 +7,6 @@
 <p align="left">
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" alt="Next.js" />
   <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/TailwindCSS-v4-38BDF8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Streamdown-Markdown-7C3AED" alt="Streamdown" />
   <img src="https://img.shields.io/badge/Open%20Source-Yes-10B981" alt="Open Source" />
@@ -17,11 +16,8 @@
 <p align="left">
   <img src="https://img.shields.io/github/stars/hicoldcat/lets-chat?style=social" alt="GitHub stars" />
   <img src="https://img.shields.io/github/forks/hicoldcat/lets-chat?style=social" alt="GitHub forks" />
-  <img src="https://img.shields.io/github/issues/hicoldcat/lets-chat" alt="GitHub issues" />
-  <img src="https://img.shields.io/github/issues-pr/hicoldcat/lets-chat" alt="GitHub PRs" />
   <img src="https://img.shields.io/github/last-commit/hicoldcat/lets-chat" alt="Last commit" />
   <img src="https://img.shields.io/github/license/hicoldcat/lets-chat" alt="License" />
-  <img src="https://img.shields.io/github/repo-size/hicoldcat/lets-chat" alt="Repo size" />
 </p>
 
 ## ✨ 功能特性
@@ -39,15 +35,21 @@
 
 ### 主界面
 
-![主界面截图](./screenshots/main.png)
+<p align="center">
+  <img src="./screenshots/main.png" alt="主界面截图" width="760" />
+</p>
 
 ### 设置弹窗
 
-![设置弹窗截图](./screenshots/settings.png)
+<p align="center">
+  <img src="./screenshots/settings.png" alt="设置弹窗截图" width="760" />
+</p>
 
 ### 移动端抽屉
 
-![移动端截图](./screenshots/mobile-drawer.png)
+<p align="center">
+  <img src="./screenshots/mobile-drawer.png" alt="移动端截图" width="300" />
+</p>
 
 ## 🧱 技术栈
 
@@ -77,9 +79,6 @@ src/
 │  └─ providers.ts             # 供应商配置与请求头策略
 └─ types/
    └─ chat.ts                  # 共享类型与默认配置
-
-screenshots/
-└─ (在此放置项目截图)
 ```
 
 ## ⚡ 快速开始
@@ -91,15 +90,6 @@ npm run dev
 
 打开：`http://localhost:3000`
 
-## 🛠️ 常用命令
-
-```bash
-npm run dev    # 启动开发服务
-npm run lint   # ESLint 检查
-npm run build  # 生产构建
-npm run start  # 启动生产服务
-```
-
 ## 🧭 使用方式
 
 1. 点击左侧设置（⚙️）
@@ -107,15 +97,6 @@ npm run start  # 启动生产服务
 3. 填写 `API Key` 与 `Base URL`
 4. 点击刷新模型（🔄）并选择模型
 5. 开始对话
-
-## 🔌 供应商适配说明
-
-- 前端统一配置，后端按供应商自动适配：
-  - `chatPath`
-  - `modelsPath`
-  - `extraHeaders`
-  - 思考参数映射（如 `reasoning_effort` / `enable_thinking`）
-- 不在列表中的供应商可用 `Custom (OpenAI Compatible)`。
 
 ## 🔐 安全说明
 
